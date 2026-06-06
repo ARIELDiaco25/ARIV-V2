@@ -1,0 +1,29 @@
+@use "./../../Program.scss" as *;
+
+.custom-descriptions {
+  &__details {
+    .ant-descriptions-item-label {
+      max-width: 2.4rem;
+    }
+    @include md {
+      .ant-descriptions-item-label {
+        max-width: 3rem;
+      }
+    }
+    @include lg {
+      .ant-descriptions-item-label {
+        max-width: 3rem;
+      }
+    }
+    @include xl {
+      .ant-descriptions-item-label {
+        max-width: 3rem;
+      }
+    }
+  }
+  &__one {
+    .ant-descriptions-item-label {
+      max-width: 5rem;
+    }
+  }
+}

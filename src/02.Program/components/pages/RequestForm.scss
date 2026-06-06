@@ -1,0 +1,96 @@
+@use "./../../Program.scss" as *;
+
+.request-card {
+  .ant-card-head {
+    padding: 0 6px !important;
+    min-height: 38px !important;
+  }
+  .ant-card-body {
+    padding: 5px !important;
+    background-color: rgb(243, 245, 248);
+  }
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center !important;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  &__one {
+    @include sm {
+      justify-content: start !important;
+    }
+  }
+  &__two {
+    @include sm {
+      justify-content: end !important;
+    }
+  }
+  &__content {
+    border-radius: 5px;
+    overflow: hidden;
+  }
+}
+
+.col-divider {
+  background-color: white;
+  box-shadow: var(--rnv_bxs_sr);
+  .divider {
+    flex: 1;
+    height: 1px;
+    background-color: #e6e8e9;
+    margin-bottom: 1rem;
+  }
+  &.items {
+    padding: 0.6rem;
+  }
+  &.divider {
+    padding: 0.2rem 1rem;
+    margin: 0;
+  }
+  &--end {
+    border-bottom-left-radius: 0.2rem;
+    border-bottom-right-radius: 0.2rem;
+  }
+}
+
+.form {
+  &__item {
+    &--inptNumber {
+      input {
+        text-align: end !important;
+      }
+    }
+    &--accountDebit {
+      input {
+        max-height: 19.59px;
+      }
+      button {
+        max-height: 19.59px;
+      }
+    }
+    &--smtxtleft {
+      @include sm {
+        label {
+          width: 100%;
+          justify-content: end;
+        }
+      }
+    }
+    &--txtleftf {
+      label {
+        width: 100%;
+        justify-content: start;
+      }
+    }
+    &--itemGroup {
+      .ant-form-item-label {
+        text-align: end !important;
+      }
+    }
+    &--radioGroup {
+      display: flex;
+    }
+  }
+}

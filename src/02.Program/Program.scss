@@ -1,0 +1,260 @@
+@use "../01.dynasty/css/web.config.react.mf.css" as *;
+@use "sass:map";
+
+// ===== Variables =====
+$disabled: #cacaca;
+$widths: 10, 20, 25, 30, 33, 40, 50, 60, 66, 70, 75, 80, 90, 95, 100;
+$heights: 10, 20, 25, 30, 33, 40, 50, 60, 66, 70, 75, 80, 90, 95, 100;
+//$primary-color-dark: #076397;
+
+$screen-xs: 480px;
+$screen-sm: 576px;
+$screen-md: 768px;
+$screen-lg: 992px;
+$screen-xl: 1200px;
+$screen-xxl: 1600px;
+
+// ===== Mixins =====
+@mixin sm {
+  @media (min-width: $screen-sm) {
+    @content;
+  }
+}
+@mixin md {
+  @media (min-width: $screen-md) {
+    @content;
+  }
+}
+@mixin lg {
+  @media (min-width: $screen-lg) {
+    @content;
+  }
+}
+@mixin xl {
+  @media (min-width: $screen-xl) {
+    @content;
+  }
+}
+@mixin xxl {
+  @media (min-width: $screen-xxl) {
+    @content;
+  }
+}
+
+//solo movil
+@mixin max-sm {
+  @media (max-width: ($screen-sm - 1)) {
+    @content;
+  }
+}
+
+@mixin max-md {
+  @media (max-width: ($screen-md - 1)) {
+    @content;
+  }
+}
+
+@each $w in $widths {
+  .w-#{$w} {
+    width: $w * 1% !important;
+  }
+}
+
+@each $h in $heights {
+  .h-#{$h} {
+    height: $h * 1% !important;
+  }
+}
+
+// ===== Layout Principal =====
+.rnv_box {
+  margin-bottom: 3px;
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border-radius: 5px;
+  }
+  &__start {
+    display: flex;
+    align-items: center;
+  }
+  &__end {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.custom-segmented {
+  background-color: var(--rnv_bp_dft);
+}
+
+.custom-segmented .ant-segmented-item-selected {
+  background-color: var(--rnv_bs_dft); /* Color del segmento seleccionado */
+  color: var(--rnv_bp_drk) !important; /* Color del texto */
+}
+
+.custom-segmented .ant-segmented-item {
+  color: $disabled;
+  border-radius: 0.3rem !important;
+  margin-bottom: 0 !important;
+  font-size: 90% !important;
+  font-weight: 100 !important;
+}
+
+.ant-segmented-thumb {
+  transition: all 0.5s ease-in-out; /* Más lento y suave */
+  background-color: var(--rnv_bs_dft) !important; /* Color del indicador */
+  border-radius: 8px; /* Bordes más redondeados */
+}
+
+.ant-form-item {
+  margin: 0;
+
+  label {
+    font-size: 80% !important;
+    font-weight: 300 !important;
+  }
+}
+
+.custom-descriptions {
+  display: inline-block;
+  width: 100% !important;
+
+  .ant-descriptions-view {
+    border: none !important;
+    width: 100% !important;
+
+    table {
+      width: 100% !important;
+      border-collapse: separate !important;
+      border-spacing: 0 !important;
+      border: 1px solid var(--rnv_bp_dft) !important;
+      border-radius: 0.75rem;
+      table-layout: fixed !important;
+    }
+
+    .ant-descriptions-item-label {
+      width: 35% !important; // ← porcentaje en lugar de px fijo
+      white-space: normal; // ← permite wrap
+      word-break: break-word;
+      font-size: 82%;
+    }
+
+    tbody {
+      tr {
+        &:first-child {
+          th:first-child {
+            border-top-left-radius: 0.5rem;
+          }
+          td:last-child {
+            border-top-right-radius: 0.5rem;
+          }
+        }
+
+        &:last-child {
+          th:first-child {
+            border-bottom-left-radius: 0.5rem;
+          }
+          td:last-child {
+            border-bottom-right-radius: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+
+  .ant-descriptions-item-label,
+  .ant-descriptions-item-content {
+    padding: 0.5rem !important;
+  }
+
+  .ant-descriptions-item-content {
+    border-bottom: 1px solid var(--rnv_bp_dft);
+  }
+
+  .ant-descriptions-item-label {
+    text-align: end;
+    background-color: var(--rnv_bp_dft) !important;
+    color: white !important;
+    border-right: none !important;
+  }
+
+  .ant-descriptions-item-content {
+    border-left: none !important;
+    width: 65% !important;
+    word-break: break-word;
+  }
+
+  .ant-descriptions-row {
+    &:first-child .ant-descriptions-item-content:nth-child(2),
+    &:not(:first-child):not(:last-child) .ant-descriptions-item-content:nth-child(2),
+    &:not(:first-child):not(:last-child) .ant-descriptions-item-content:nth-child(4),
+    .ant-descriptions-item-content:last-child {
+      border-bottom: 1px solid var(--rnv_bp_dft);
+    }
+
+    &:last-child .ant-descriptions-item-content:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .ant-descriptions-row:last-child {
+    .ant-descriptions-item-content {
+      border-bottom: none;
+    }
+  }
+}
+
+.form {
+  &__datepicker {
+    .ant-picker-input input {
+      text-align: center;
+    }
+  }
+  &__item {
+    .ant-form-item-label > label::after {
+      visibility: visible !important;
+    }
+    .ant-form-item-row {
+      .ant-form-item-label {
+        padding: 0;
+        @include sm {
+          text-align: end;
+        }
+        @include md {
+          text-align: start;
+        }
+        @include lg {
+          text-align: end;
+        }
+      }
+    }
+    &--debit {
+      .ant-form-item-row {
+        .ant-form-item-label {
+          text-align: end !important;
+        }
+      }
+    }
+    &--clientButton {
+      display: flex;
+      justify-content: end;
+      align-items: center;
+    }
+    &--number {
+      input {
+        text-align: end;
+      }
+    }
+    &--select {
+      max-height: 19.59px;
+    }
+  }
+}
+
+// ===== Utilitarios =====
+.divider {
+  margin-top: 1rem;
+}

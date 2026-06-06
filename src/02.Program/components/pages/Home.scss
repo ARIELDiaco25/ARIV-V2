@@ -1,0 +1,45 @@
+@use "./../../Program.scss" as *;
+
+.rnv_badge .ant-ribbon .ant-ribbon-content {
+  font-size: var(--rnv_pf_font_size);
+}
+
+.home-card {
+  .ant-card-head {
+    padding: 0 6px !important;
+    min-height: 38px !important;
+  }
+  .ant-card-body {
+    padding: 5px !important;
+  }
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center !important;
+  gap: 0.5rem;
+  &__one {
+    @include md {
+      justify-content: start !important;
+    }
+  }
+  &__two {
+    @include md {
+      justify-content: end !important;
+    }
+  }
+}
+
+.custom-datepicker {
+  .ant-picker-input input {
+    text-align: center;
+  }
+}
+
+.transfersTable {
+  &__glosa {
+    text-align: start;
+    padding-left: 0.75rem;
+  }
+}

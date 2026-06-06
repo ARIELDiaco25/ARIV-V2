@@ -1,0 +1,140 @@
+@use "./../../Program.scss" as *;
+
+.container-segmented {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.item-segmented {
+  display: flex;
+  align-items: center; // ← agrega esto
+  height: 20px;
+  overflow: hidden;
+  gap: 6px;
+  &__icon {
+    display: flex;
+    align-items: center;
+    height: 100%;
+
+    svg {
+      height: 14px !important; // ← sobreescribe el inline style
+      width: 14px !important;
+    }
+  }
+
+  &__text {
+    display: none;
+    @include sm {
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+.form {
+  &__itemCustomerModal {
+    .ant-form-item-row {
+      .ant-form-item-label {
+        //border: thin solid red !important;
+        text-align: end !important;
+      }
+    }
+  }
+  &__item {
+    .ant-select {
+      max-height: 19.59px;
+      font-size: 82%;
+    }
+    &--datepicker {
+      input {
+        text-align: center;
+      }
+    }
+    &--labelAlign {
+      @include lg {
+        label {
+          width: auto !important;
+        }
+      }
+      label {
+        width: 100%;
+      }
+    }
+  }
+  &__compact {
+    max-height: 19.59px;
+  }
+  &__input {
+    text-align: center;
+    &--small {
+      max-height: 19.59px;
+      width: 48% !important;
+    }
+    &--complement {
+      width: 20% !important;
+      max-height: 19.59px;
+    }
+    &--select {
+      text-align: center;
+      font-size: 82% !important;
+      width: 32% !important;
+      .ant-select-placeholder {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+    }
+  }
+}
+
+.container-customer-section {
+  overflow-y: hidden;
+}
+
+.button-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  .button {
+    display: flex;
+    flex: 1;
+  }
+  button {
+    padding: 1.5rem 0;
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      .icon {
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        width: 4rem;
+        height: 4rem;
+        .svg {
+          color: #6d6a6a;
+        }
+      }
+      p {
+        color: #6d6a6a;
+        font-size: 1.25rem;
+      }
+    }
+
+    &:hover {
+      background-color: var(--rnv_bp_dft) !important;
+      p {
+        color: white;
+      }
+      .svg {
+        color: var(--rnv_bp_drk) !important;
+      }
+    }
+  }
+}
